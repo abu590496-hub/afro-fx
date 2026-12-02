@@ -1,0 +1,87 @@
+:root {
+  --bg: #f5f6f4;
+  --card: #ffffff;
+  --text: #15201a;
+  --muted: #667269;
+  --line: #e1e5e0;
+  --brand: #0a7a4b;
+  --brand-text: #ffffff;
+  --err: #b3261e;
+  --ok: #0a7a4b;
+  --warn-bg: #fff4d6;
+  --warn-text: #5c4300;
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1512;
+    --card: #18211c;
+    --text: #e8efe9;
+    --muted: #93a197;
+    --line: #2a362f;
+    --brand: #35c485;
+    --brand-text: #06210f;
+    --err: #ff8a80;
+    --ok: #6fe0a8;
+    --warn-bg: #3a2f10;
+    --warn-text: #ffe39a;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.banner { background: var(--warn-bg); color: var(--warn-text); padding: 8px 16px; font-size: 14px; text-align: center; }
+.top { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; max-width: 720px; margin: 0 auto; }
+.top h1 { margin: 0; font-size: 20px; letter-spacing: .5px; color: var(--brand); }
+.top-actions { display: flex; gap: 8px; align-items: center; }
+main { max-width: 720px; margin: 0 auto; padding: 0 16px 40px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
+.card h2 { margin: 0 0 12px; font-size: 16px; }
+.narrow { max-width: 420px; margin-left: auto; margin-right: auto; }
+.muted { color: var(--muted); }
+.error { color: var(--err); min-height: 1.3em; margin: 10px 0 0; }
+.msg { min-height: 1.3em; margin: 10px 0 0; }
+.msg.ok { color: var(--ok); }
+.msg.err { color: var(--err); }
+
+label { display: block; margin-bottom: 12px; font-size: 14px; color: var(--muted); }
+input, select {
+  display: block; width: 100%; margin-top: 4px; padding: 12px; font-size: 16px;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text);
+}
+input:focus, select:focus, button:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+button { font: inherit; cursor: pointer; border-radius: 10px; border: 1px solid var(--line); padding: 10px 14px; background: var(--card); color: var(--text); }
+button.primary { width: 100%; background: var(--brand); color: var(--brand-text); border-color: var(--brand); font-weight: 600; padding: 13px; }
+button.ghost { background: transparent; }
+button[disabled] { opacity: .6; cursor: progress; }
+.top-actions select { width: auto; margin: 0; padding: 8px; }
+
+.tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+.tabs button { flex: 1; }
+.tabs button[aria-selected="true"] { background: var(--brand); color: var(--brand-text); border-color: var(--brand); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.bal { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.bal .code { font-size: 12px; color: var(--muted); letter-spacing: .6px; }
+.bal .amt { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; word-break: break-all; }
+
+.row { display: flex; gap: 8px; align-items: flex-end; }
+.row label { flex: 1; }
+.icon { margin-bottom: 12px; padding: 12px 10px; }
+.quote { font-size: 14px; color: var(--muted); margin: 0 0 12px; min-height: 1.4em; }
+.quote div { display: flex; justify-content: space-between; gap: 12px; }
+.quote strong { color: var(--text); font-variant-numeric: tabular-nums; }
+
+.ledger { list-style: none; margin: 0 0 10px; padding: 0; }
+.ledger li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.ledger li:last-child { border-bottom: 0; }
+.ledger .main { font-weight: 600; font-variant-numeric: tabular-nums; }
+.ledger .sub { font-size: 13px; color: var(--muted); }
+.ledger .right { text-align: right; font-size: 13px; color: var(--muted); }
