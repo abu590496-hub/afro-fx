@@ -1,0 +1,20 @@
+{
+  "name": "afro-fx-backend",
+  "version": "1.0.0",
+  "description": "AFRO-FX / A'A JZ INTERNATIONAL NG LIMITED multi-currency wallet, swap, deposit/withdraw & ledger backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/afrofx.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "pg": "^8.13.1"
+  }
+}
