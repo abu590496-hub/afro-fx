@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ha">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AFRO-FX • A'A JZ INTERNATIONAL NG LIMITED</title>
+  <style>
+    :root {
+      --bg: #07090e;
+      --surface: #0d121d;
+      --surface-2: #131b2c;
+      --border: rgba(212, 175, 55, 0.24);
+      --gold: #d4af37;
+      --gold-bright: #f6df8a;
+      --text: #f3f5f9;
+      --muted: #9aa5b8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top, #151c2e 0%, var(--bg) 58%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    .card {
+      background: linear-gradient(180deg, rgba(19, 27, 44, 0.92), rgba(13, 18, 29, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-title { font-size: 1.15rem; font-weight: 800; color: var(--gold-bright); letter-spacing: 0.4px; }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, select, input {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: #111;
+      border-color: var(--gold-bright);
+    }
+    .btn-outline { border-color: var(--border); color: var(--gold-bright); }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border);
+      color: var(--gold-bright);
+    }
+    .wallets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .wallet-box {
+      background: rgba(7, 9, 14, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .wallet-cur { font-weight: 800; color: var(--gold); font-size: 0.95rem; }
+    .wallet-bal { font-size: 1.15rem; font-weight: 700; margin-top: 4px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+    .field label { font-size: 0.82rem; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.85rem; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    th { color: var(--gold-bright); font-weight: 700; }
+    .status-bar { font-size: 0.85rem; padding: 10px 12px; border-radius: 10px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .ok { color: var(--ok); }
+    .warn { color: var(--warn); }
+    .err { color: var(--err); }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 440px; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .preset-btn { padding: 5px 10px; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card header">
+      <div class="brand">
+        <svg width="46" height="46" viewBox="0 0 64 64" aria-label="A'A JZ Logo">
+          <circle cx="32" cy="32" r="29" fill="#090c14" stroke="#d4af37" stroke-width="3" />
+          <text x="32" y="29" text-anchor="middle" fill="#f6df8a" font-size="13" font-weight="800">A'A</text>
+          <text x="32" y="45" text-anchor="middle" fill="#d4af37" font-size="14" font-weight="900">JZ</text>
+        </svg>
+        <div>
+          <div class="brand-title">AFRO-FX • A'A JZ INTERNATIONAL</div>
+          <div class="brand-sub">NG LIMITED • Multi-Currency Wallet &amp; Swap</div>
+        </div>
+      </div>
+      <div class="row">
+        <select id="langSelect" aria-label="Language">
+          <option value="ha">Hausa (HA)</option>
+          <option value="en">English (EN)</option>
+          <option value="fr">Français (FR)</option>
+        </select>
+        <button id="authOpenBtn" class="btn-gold">Login / Register</button>
+        <button id="rotateBtn" class="btn-outline">Rotate Token</button>
+        <button id="logoutBtn">Logout</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content: space-between;">
+        <div class="row">
+          <input id="apiBaseInput" type="text" placeholder="https://afrofx-api.onrender.com" style="min-width: 240px;" />
+          <button id="healthBtn" class="btn-outline">Test /health</button>
+          <label class="pill" style="cursor:pointer;">
+            <input id="liveModeToggle" type="checkbox" style="width:auto; margin:0;" />
+            <span>Live API</span>
+          </label>
+        </div>
+        <span id="userBadge" class="pill">Guest (Sandbox)</span>
+      </div>
+      <div id="statusBox" class="status-bar" style="margin-top: 10px;">Ready.</div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content: space-between;">
+        <h3 id="walletsHeading">Wallets (NGN • XOF • GHS • ZAR • KES)</h3>
+        <div class="row">
+          <button id="openDepositBtn" class="btn-gold">Deposit</button>
+          <button id="openWithdrawBtn" class="btn-outline">Withdraw</button>
+        </div>
+      </div>
+      <div id="walletsGrid" class="wallets-grid"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 id="swapHeading">Instant Swap (50 bps)</h3>
+        <div class="field" style="margin-top: 10px;">
+          <label id="fromLabel">From</label>
+          <select id="swapFrom">
+            <option value="NGN">NGN — Nigerian Naira</option>
+            <option value="XOF">XOF — CFA Franc (Niger / UEMOA)</option>
+            <option value="GHS">GHS — Ghanaian Cedi</option>
+            <option value="ZAR">ZAR — South African Rand</option>
+            <option value="KES">KES — Kenyan Shilling</option>
+          </select>
+        </div>
+        <div class="field">
+          <label id="toLabel">To</label>
+          <select id="swapTo">
+            <option value="XOF">XOF — CFA Franc (Niger / UEMOA)</option>
+            <option value="NGN">NGN — Nigerian Naira</option>
+            <option value="GHS">GHS — Ghanaian Cedi</option>
+            <option value="ZAR">ZAR — South African Rand</option>
+            <option value="KES">KES — Kenyan Shilling</option>
+          </select>
+        </div>
+        <div class="field">
+          <label id="amountLabel">Amount</label>
+          <input id="swapAmount" type="number" step="any" min="0.01" value="10000" />
+        </div>
+        <div id="swapQuote" class="status-bar" style="margin-bottom: 10px;">Calculating quote...</div>
+        <button id="swapSubmitBtn" class="btn-gold" style="width:100%;">Execute Swap</button>
+      </div>
+
+      <div class="card">
+        <h3 id="ledgerHeading">Ledger</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Currency</th>
+              <th>Amount</th>
+              <th>Balance</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div id="authModal" class="modal-backdrop">
+    <div class="card modal">
+      <div class="row" style="justify-content: space-between; margin-bottom: 10px;">
+        <h3 id="authTitle">Account Access</h3>
+        <button id="closeAuthModal">✕</button>
+      </div>
+      <div class="row" style="margin-bottom: 12px;">
+        <button id="tabLoginBtn" class="btn-gold">Login</button>
+        <button id="tabRegisterBtn" class="btn-outline">Register</button>
+      </div>
+      <div id="registerFields" style="display:none;">
+        <div class="field">
+          <label>Full Name</label>
+          <input id="regName" type="text" placeholder="Adamu Angon Ta" />
+        </div>
+        <div class="field">
+          <label>Phone (Niger +227 / Nigeria +234)</label>
+          <input id="regPhone" type="text" placeholder="+227 90 00 00 00" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input id="authEmail" type="email" value="demo@afrofx.ng" />
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input id="authPassword" type="password" value="AfroFx2026!" />
+      </div>
+      <button id="authSubmitBtn" class="btn-gold" style="width:100%;">Continue</button>
+    </div>
+  </div>
+
+  <!-- CASH MODAL -->
+  <div id="cashModal" class="modal-backdrop">
+    <div class="card modal">
+      <div class="row" style="justify-content: space-between; margin-bottom: 10px;">
+        <h3 id="cashTitle">Deposit / Withdraw</h3>
+        <button id="closeCashModal">✕</button>
+      </div>
+      <div class="field">
+        <label>Currency</label>
+        <select id="cashCurrency">
+          <option value="XOF">XOF — CFA Franc (Niger)</option>
+          <option value="NGN">NGN — Nigerian Naira</option>
+          <option value="GHS">GHS — Ghanaian Cedi</option>
+          <option value="ZAR">ZAR — South African Rand</option>
+          <option value="KES">KES — Kenyan Shilling</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Channel</label>
+        <select id="cashChannel">
+          <option value="Mobile Money (Orange / Airtel / Moov / MyNita)">Mobile Money (Orange / Airtel / Moov / MyNita)</option>
+          <option value="Niger Agent / Cash Point">Niger Agent / Cash Point</option>
+          <option value="Bank Transfer (XOF / UEMOA / NIP)">Bank Transfer (XOF / UEMOA / NIP)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Phone / Account / Agent Reference</label>
+        <input id="cashDestination" type="text" placeholder="+227 96 00 00 00" />
+      </div>
+      <div class="preset-row">
+        <button type="button" class="preset-btn" data-amt="500">500</button>
+        <button type="button" class="preset-btn" data-amt="2500">2,500</button>
+        <button type="button" class="preset-btn" data-amt="10000">10,000</button>
+        <button type="button" class="preset-btn" data-amt="50000">50,000</button>
+      </div>
+      <div class="field">
+        <label>Amount</label>
+        <input id="cashAmount" type="number" step="any" min="1" value="10000" />
+      </div>
+      <button id="cashSubmitBtn" class="btn-gold" style="width:100%;">Submit</button>
+    </div>
+  </div>
+
+  <script>
+    const CURRENCIES = ['NGN', 'XOF', 'GHS', 'ZAR', 'KES'];
+    const FALLBACK_RATES = { NGN: 1, XOF: 0.38, GHS: 0.0098, ZAR: 0.0115, KES: 0.082 };
+    const FEE_BPS = 50;
+
+    const state = {
+      lang: 'ha',
+      live: false,
+      apiBase: localStorage.getItem('afrofx_api_base') || '',
+      accessToken: localStorage.getItem('afrofx_access_token') || '',
+      refreshToken: localStorage.getItem('afrofx_refresh_token') || '',
+      user: JSON.parse(localStorage.getItem('afrofx_user') || 'null'),
+      authMode: 'login',
+      cashAction: 'deposit',
+      ratesPerNgn: { ...FALLBACK_RATES },
+      balances: { NGN: 250000, XOF: 150000, GHS: 1200, ZAR: 1500, KES: 12000 },
+      ledger: [],
+    };
+
+    const I18N = {
+      ha: {
+        wallets: 'Walat ɗin Kuɗaɗe (NGN • XOF • GHS • ZAR • KES)',
+        swap: 'Canjin Kuɗi Nan Take (50 bps)',
+        deposit: 'Ajiyar Kuɗi (Deposit)',
+        withdraw: 'Cire Kuɗi (Withdraw)',
+        ledger: 'Littafin Mu’amala (Ledger)',
+        execSwap: 'Yi Swap Yanzu',
+      },
+      en: {
+        wallets: 'Wallets (NGN • XOF • GHS • ZAR • KES)',
+        swap: 'Instant Swap (50 bps)',
+        deposit: 'Deposit',
+        withdraw: 'Withdraw',
+        ledger: 'Ledger',
+        execSwap: 'Execute Swap',
+      },
+      fr: {
+        wallets: 'Portefeuilles (NGN • XOF • GHS • ZAR • KES)',
+        swap: 'Échange Instantané (50 bps)',
+        deposit: 'Dépôt',
+        withdraw: 'Retrait',
+        ledger: 'Journal (Ledger)',
+        execSwap: 'Exécuter Swap',
+      },
+    };
+
+    function setStatus(msg, cls = '') {
+      const el = document.getElementById('statusBox');
+      el.className = `status-bar ${cls}`;
+      el.textContent = msg;
+    }
+
+    function saveSession() {
+      localStorage.setItem('afrofx_api_base', state.apiBase);
+      if (state.accessToken) localStorage.setItem('afrofx_access_token', state.accessToken);
+      else localStorage.removeItem('afrofx_access_token');
+      if (state.refreshToken) localStorage.setItem('afrofx_refresh_token', state.refreshToken);
+      else localStorage.removeItem('afrofx_refresh_token');
+      if (state.user) localStorage.setItem('afrofx_user', JSON.stringify(state.user));
+      else localStorage.removeItem('afrofx_user');
+    }
+
+    function applyLang() {
+      const t = I18N[state.lang] || I18N.ha;
+      document.getElementById('walletsHeading').textContent = t.wallets;
+      document.getElementById('swapHeading').textContent = t.swap;
+      document.getElementById('openDepositBtn').textContent = t.deposit;
+      document.getElementById('openWithdrawBtn').textContent = t.withdraw;
+      document.getElementById('ledgerHeading').textContent = t.ledger;
+      document.getElementById('swapSubmitBtn').textContent = t.execSwap;
+    }
+
+    function renderAll() {
+      applyLang();
+      document.getElementById('apiBaseInput').value = state.apiBase;
+      document.getElementById('liveModeToggle').checked = state.live;
+      document.getElementById('userBadge').textContent = state.user
+        ? `${state.user.fullName || state.user.email} (${state.live ? 'Live' : 'Sandbox'})`
+        : `Guest (${state.live ? 'Live' : 'Sandbox'})`;
+
+      const grid = document.getElementById('walletsGrid');
+      grid.innerHTML = CURRENCIES.map((c) => {
+        const val = Number(state.balances[c] || 0);
+        return `<div class="wallet-box"><div class="wallet-cur">${c}</div><div class="wallet-bal">${val.toLocaleString()}</div></div>`;
+      }).join('');
+
+      const tbody = document.getElementById('ledgerBody');
+      tbody.innerHTML = state.ledger
+        .slice(0, 12)
+        .map(
+          (row) =>
+            `<tr><td>${row.entryType}</td><td>${row.currency}</td><td>${Number(row.amountMajor).toLocaleString()}</td><td>${Number(row.balanceAfterMajor).toLocaleString()}</td></tr>`
+        )
+        .join('');
+
+      updateSwapQuote();
+    }
+
+    function updateSwapQuote() {
+      const from = document.getElementById('swapFrom').value;
+      const to = document.getElementById('swapTo').value;
+      const amt = Number(document.getElementById('swapAmount').value || 0);
+      if (from === to || amt <= 0) {
+        document.getElementById('swapQuote').textContent = 'Select two different currencies and positive amount.';
+        return;
+      }
+      const rate = (state.ratesPerNgn[to] || 1) / (state.ratesPerNgn[from] || 1);
+      const net = amt * rate * (1 - FEE_BPS / 10000);
+      document.getElementById('swapQuote').textContent = `Est. Receive: ${net.toFixed(2)} ${to} (Fee: ${FEE_BPS} bps)`;
+    }
+
+    async function apiFetch(path, options = {}, retried = false) {
+      const base = document.getElementById('apiBaseInput').value.trim().replace(/\/+$/, '');
+      state.apiBase = base;
+      saveSession();
+      const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
+      if (state.accessToken) headers.Authorization = `Bearer ${state.accessToken}`;
+
+      const res = await fetch(`${base}${path}`, { ...options, headers });
+      if (res.status === 401 && !retried && state.refreshToken) {
+        const ok = await rotateToken();
+        if (ok) return apiFetch(path, options, true);
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      return data;
+    }
+
+    async function rotateToken() {
+      if (!state.live || !state.refreshToken) {
+        state.accessToken = `sbx_tok_${Date.now()}`;
+        saveSession();
+        setStatus('Sandbox token rotated.', 'ok');
+        return true;
+      }
+      try {
+        const data = await apiFetch('/api/auth/refresh', {
+          method: 'POST',
+          body: JSON.stringify({ refreshToken: state.refreshToken }),
+        });
+        state.accessToken = data.accessToken;
+        state.refreshToken = data.refreshToken;
+        if (data.user) state.user = data.user;
+        saveSession();
+        setStatus('Live access & refresh tokens rotated.', 'ok');
+        renderAll();
+        return true;
+      } catch (err) {
+        setStatus(`Token rotation failed: ${err.message}`, 'err');
+        return false;
+      }
+    }
+
+    async function syncLiveData() {
+      if (!state.live) return;
+      try {
+        const ratesRes = await apiFetch('/api/fx/rates');
+        if (ratesRes.ratesPerNgn) state.ratesPerNgn = ratesRes.ratesPerNgn;
+        if (state.accessToken) {
+          const wRes = await apiFetch('/api/wallets');
+          for (const w of wRes.wallets || []) {
+            state.balances[w.currency] = Number(w.balanceMajor);
+          }
+          const lRes = await apiFetch('/api/ledger');
+          state.ledger = lRes.items || [];
+        }
+        renderAll();
+      } catch (err) {
+        setStatus(`Live sync notice: ${err.message}`, 'warn');
+      }
+    }
+
+    document.getElementById('langSelect').addEventListener('change', (e) => {
+      state.lang = e.target.value;
+      renderAll();
+    });
+
+    document.getElementById('liveModeToggle').addEventListener('change', async (e) => {
+      state.live = e.target.checked;
+      renderAll();
+      if (state.live) await syncLiveData();
+    });
+
+    document.getElementById('healthBtn').addEventListener('click', async () => {
+      try {
+        const data = await apiFetch('/health');
+        setStatus(`Server healthy: ${data.service} (${data.env}, FX: ${data.fxSource})`, 'ok');
+      } catch (err) {
+        setStatus(`Health check failed: ${err.message}`, 'err');
+      }
+    });
+
+    document.getElementById('authOpenBtn').addEventListener('click', () => {
+      document.getElementById('authModal').classList.add('open');
+    });
+    document.getElementById('closeAuthModal').addEventListener('click', () => {
+      document.getElementById('authModal').classList.remove('open');
+    });
+    document.getElementById('tabLoginBtn').addEventListener('click', () => {
+      state.authMode = 'login';
+      document.getElementById('registerFields').style.display = 'none';
+    });
+    document.getElementById('tabRegisterBtn').addEventListener('click', () => {
+      state.authMode = 'register';
+      document.getElementById('registerFields').style.display = 'block';
+    });
+
+    document.getElementById('authSubmitBtn').addEventListener('click', async () => {
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value;
+      const fullName = document.getElementById('regName').value.trim() || email.split('@')[0];
+      const phone = document.getElementById('regPhone').value.trim();
+
+      if (!state.live) {
+        state.user = { fullName, email, phone };
+        state.accessToken = `sbx_access_${Date.now()}`;
+        state.refreshToken = `sbx_refresh_${Date.now()}`;
+        saveSession();
+        document.getElementById('authModal').classList.remove('open');
+        setStatus(`Sandbox signed in as ${email}`, 'ok');
+        renderAll();
+        return;
+      }
+
+      try {
+        const endpoint = state.authMode === 'register' ? '/api/auth/register' : '/api/auth/login';
+        const body =
+          state.authMode === 'register'
+            ? { fullName, email, phone, password }
+            : { email, password };
+        const data = await apiFetch(endpoint, { method: 'POST', body: JSON.stringify(body) });
+        state.accessToken = data.accessToken;
+        state.refreshToken = data.refreshToken;
+        state.user = data.user || { fullName, email, phone };
+        saveSession();
+        document.getElementById('authModal').classList.remove('open');
+        setStatus(`Authenticated as ${state.user.email}`, 'ok');
+        await syncLiveData();
+      } catch (err) {
+        setStatus(`Auth error: ${err.message}`, 'err');
+      }
+    });
+
+    document.getElementById('rotateBtn').addEventListener('click', rotateToken);
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      if (state.live && state.refreshToken) {
+        try {
+          await apiFetch('/api/auth/logout', {
+            method: 'POST',
+            body: JSON.stringify({ refreshToken: state.refreshToken }),
+          });
+        } catch (_) {}
+      }
+      state.accessToken = '';
+      state.refreshToken = '';
+      state.user = null;
+      saveSession();
+      setStatus('Logged out.', 'warn');
+      renderAll();
+    });
+
+    document.getElementById('swapFrom').addEventListener('change', updateSwapQuote);
+    document.getElementById('swapTo').addEventListener('change', updateSwapQuote);
+    document.getElementById('swapAmount').addEventListener('input', updateSwapQuote);
+
+    document.getElementById('swapSubmitBtn').addEventListener('click', async () => {
+      const fromCurrency = document.getElementById('swapFrom').value;
+      const toCurrency = document.getElementById('swapTo').value;
+      const amountMajor = Number(document.getElementById('swapAmount').value);
+      const idemKey = `swap_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+
+      if (!state.live) {
+        if (fromCurrency === toCurrency || amountMajor <= 0) return setStatus('Invalid swap input.', 'err');
+        if ((state.balances[fromCurrency] || 0) < amountMajor) return setStatus(`Insufficient ${fromCurrency}`, 'err');
+        const rate = (state.ratesPerNgn[toCurrency] || 1) / (state.ratesPerNgn[fromCurrency] || 1);
+        const credit = Number((amountMajor * rate * (1 - FEE_BPS / 10000)).toFixed(2));
+        state.balances[fromCurrency] = Number((state.balances[fromCurrency] - amountMajor).toFixed(2));
+        state.balances[toCurrency] = Number(((state.balances[toCurrency] || 0) + credit).toFixed(2));
+        state.ledger.unshift({ entryType: 'SWAP_DEBIT', currency: fromCurrency, amountMajor: -amountMajor, balanceAfterMajor: state.balances[fromCurrency] });
+        state.ledger.unshift({ entryType: 'SWAP_CREDIT', currency: toCurrency, amountMajor: credit, balanceAfterMajor: state.balances[toCurrency] });
+        setStatus(`Swapped ${amountMajor} ${fromCurrency} -> ${credit} ${toCurrency} (Sandbox)`, 'ok');
+        renderAll();
+        return;
+      }
+
+      try {
+        const data = await apiFetch('/api/swap', {
+          method: 'POST',
+          headers: { 'Idempotency-Key': idemKey },
+          body: JSON.stringify({ fromCurrency, toCurrency, amountMajor }),
+        });
+        setStatus(`Swapped ${data.debitedMajor} ${fromCurrency} -> ${data.creditedMajor} ${toCurrency}`, 'ok');
+        await syncLiveData();
+      } catch (err) {
+        setStatus(`Swap error: ${err.message}`, 'err');
+      }
+    });
+
+    function openCash(action) {
+      state.cashAction = action;
+      document.getElementById('cashTitle').textContent = action === 'deposit' ? 'Deposit' : 'Withdraw';
+      document.getElementById('cashModal').classList.add('open');
+    }
+    document.getElementById('openDepositBtn').addEventListener('click', () => openCash('deposit'));
+    document.getElementById('openWithdrawBtn').addEventListener('click', () => openCash('withdraw'));
+    document.getElementById('closeCashModal').addEventListener('click', () => {
+      document.getElementById('cashModal').classList.remove('open');
+    });
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.getElementById('cashAmount').value = btn.dataset.amt;
+      });
+    });
+
+    document.getElementById('cashSubmitBtn').addEventListener('click', async () => {
+      const currency = document.getElementById('cashCurrency').value;
+      const channel = document.getElementById('cashChannel').value;
+      const destination = document.getElementById('cashDestination').value.trim();
+      const amountMajor = Number(document.getElementById('cashAmount').value);
+      const idemKey = `cash_${state.cashAction}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+
+      if (amountMajor <= 0) return setStatus('Enter positive amount.', 'err');
+
+      if (!state.live) {
+        const curBal = Number(state.balances[currency] || 0);
+        if (state.cashAction === 'withdraw' && curBal < amountMajor) {
+          return setStatus(`Insufficient ${currency} balance`, 'err');
+        }
+        const nextBal = state.cashAction === 'deposit' ? curBal + amountMajor : curBal - amountMajor;
+        state.balances[currency] = nextBal;
+        state.ledger.unshift({
+          entryType: state.cashAction === 'deposit' ? 'DEPOSIT' : 'WITHDRAWAL',
+          currency,
+          amountMajor: state.cashAction === 'deposit' ? amountMajor : -amountMajor,
+          balanceAfterMajor: nextBal,
+        });
+        document.getElementById('cashModal').classList.remove('open');
+        setStatus(`${state.cashAction.toUpperCase()} ${amountMajor} ${currency} via ${channel} (Sandbox)`, 'ok');
+        renderAll();
+        return;
+      }
+
+      try {
+        await apiFetch(`/api/cash/${state.cashAction}`, {
+          method: 'POST',
+          headers: { 'Idempotency-Key': idemKey },
+          body: JSON.stringify({ currency, amountMajor, channel, destination }),
+        });
+        document.getElementById('cashModal').classList.remove('open');
+        setStatus(`${state.cashAction.toUpperCase()} completed.`, 'ok');
+        await syncLiveData();
+      } catch (err) {
+        setStatus(`Cash error: ${err.message}`, 'err');
+      }
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
