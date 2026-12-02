@@ -5,6 +5,7 @@ const cors = require('cors');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const crypto = require('crypto');
+const path = require('path');
 const { Pool } = require('pg');
 
 const app = express();
@@ -79,6 +80,13 @@ app.use(
     legacyHeaders: false,
   })
 );
+
+// Serve static frontend assets and index.html on root route
+app.use(express.static(__dirname));
+
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
 
 // ================= POSTGRES POOL =================
 function createPool(connectionString = DATABASE_URL) {
@@ -484,7 +492,6 @@ app.post('/api/auth/refresh', async (req, res) => {
 
     const row = resRow.rows[0];
     if (row.revoked) {
-      // Reuse detected: revoke all active tokens for this user
       await client.query('UPDATE refresh_tokens SET revoked = TRUE WHERE user_id = $1', [row.user_id]);
       await client.query('COMMIT');
       return res.status(401).json({ error: 'Refresh token reuse detected; session revoked' });
